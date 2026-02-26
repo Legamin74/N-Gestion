@@ -1,0 +1,29 @@
+﻿@model GestionEtudiants.Models.Etudiant
+
+@{
+    ViewBag.Title = "Supprimer étudiant";
+}
+<h2>Vous allez supprimer l'etudiant :</h2>
+
+<div class="panel panel-success">
+    <div class="panel-heading">
+        <h3 class="panel-title">Etudiant a supprimer</h3>
+    </div>
+    <div class="panel-body">
+        
+        <p>@Html.DisplayFor(Model => Model.NomEtudiant)</p>
+        <p>@Html.DisplayFor(Model => Model.PrenomEtudiant)</p>
+        <p>@Html.DisplayFor(Model => Model.Age)</p>
+        <p>@Html.DisplayFor(Model => Model.Telephone)</p>
+        <p>@Html.DisplayFor(Model => Model.Email)</p>
+
+    </div>
+</div>
+@using (Html.BeginForm())
+{
+
+    @Html.AntiForgeryToken()
+    <button class="btn btn-danger" type="submit" value="Supprimer">Supprimer</button>
+    <button class="btn btn-info" type="button" onclick="location.href='@Url.Action("ListeSuppression", "Etudiants")'">Annuler</button>
+}
+

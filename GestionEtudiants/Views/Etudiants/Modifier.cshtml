@@ -1,0 +1,43 @@
+﻿@model GestionEtudiants.Models.Etudiant
+
+@{
+    ViewBag.Title = "Modifier";
+}
+
+<h2>Modifier l’étudiant</h2>
+
+@using (Html.BeginForm("Modifier", "Etudiants", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Matricule)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.NomEtudiant)
+        @Html.TextBoxFor(m => m.NomEtudiant, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.NomEtudiant)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.PrenomEtudiant)
+        @Html.TextBoxFor(m => m.PrenomEtudiant, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.PrenomEtudiant)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Age)
+        @Html.TextBoxFor(m => m.Age, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Telephone)
+        @Html.TextBoxFor(m => m.Telephone, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-warning">Modifier</button>
+    <a class="btn btn-secondary" href="@Url.Action("ListeEtudiant")">Annuler</a>
+}

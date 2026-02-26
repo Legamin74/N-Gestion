@@ -1,0 +1,35 @@
+﻿@model GestionEtudiants.Models.Etudiant
+
+@{
+    ViewBag.Title = "Afficher étudiant";
+}
+
+<h2>Détails de l’étudiant</h2>
+
+<table class="table table-bordered">
+    
+
+    <tr>
+        <th>Nom</th>
+        <td>@Model.NomEtudiant</td>
+    </tr>
+    
+    <tr>
+        <th>Prénom</th>
+        <td>@Model.PrenomEtudiant</td>
+    </tr>
+    <tr>
+        <th>Âge</th>
+        <td>@Model.Age</td>
+    </tr>
+    <tr>
+        <th>Telephone</th>
+        <td>@Model.Telephone</td>
+    </tr>
+    <th>Email</th>
+    <td>@Model.Email</td>
+</table>
+
+<a class="btn btn-secondary" href="@Url.Action("ListeEtudiant")">
+    Retour
+</a>

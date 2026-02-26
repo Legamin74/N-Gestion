@@ -1,0 +1,32 @@
+﻿@model IEnumerable < GestionEtudiants.Models.Etudiant>
+
+@{
+    ViewBag.Title = "ListeSuppression";
+}
+
+<h2>Choisir  l'etudiant  à supprimer</h2>
+
+<table class="table table-striped table-hover ">
+    <tr class="info">
+        
+        <th>@Html.DisplayNameFor(model => model.NomEtudiant)</th>
+        <th>@Html.DisplayNameFor(model => model.PrenomEtudiant)</th>
+        <th>@Html.DisplayNameFor(model => model.Age)</th>
+        <th>@Html.DisplayNameFor(model => model.Telephone)</th>
+        <th>@Html.DisplayNameFor(model => model.Email)</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(model => item.Matricule)</td>
+            <td>@Html.DisplayFor(model => item.NomEtudiant)</td>
+            <td>@Html.DisplayFor(model => item.PrenomEtudiant)</td>
+            <td>@Html.DisplayFor(model => item.Age)</td>
+            <td>@Html.DisplayFor(model => item.Telephone)</td>
+            <td>@Html.DisplayFor(model => item.Email)</td>
+            <td>@Html.ActionLink("SupprimerEtudiant", "Supprimer", new { id = item.Matricule })</td>
+        </tr>
+    }
+</table>
+
